@@ -252,7 +252,7 @@
 # order is intact -- which is theirs to withdraw.
 # ---------------------------------------------------------------------------------------------------
 FSx-for-ONTAP-Adoption-Playbook	docs/ja/domains/block-storage/notes/a-database-on-luns-recovers-without-quiescing.md	retraction	DB が自分でクラッシュから立ち上がれる限りにおいて DB に使えます
-FSx-for-ONTAP-Adoption-Playbook	docs/ja/domains/block-storage/notes/capacity-is-counted-in-three-places.md	retraction	1 バイトも書いていない状態でボリュームの 95 GiB から 20.078 GiB を消費しました
+FSx-for-ONTAP-Adoption-Playbook	docs/ja/domains/block-storage/notes/capacity-is-counted-in-three-places.md	retraction	ボリュームの 95 GiB から 20.078 GiB を消費しました
 FSx-for-ONTAP-Adoption-Playbook	docs/ja/domains/block-storage/notes/igroups-are-not-the-only-access-control.md	retraction	どちらも FSx for ONTAP の公式ドキュメントで見つけられませんでした
 FSx-for-ONTAP-Adoption-Playbook	docs/ja/domains/block-storage/notes/multi-az-moves-a-route-not-an-address.md	retraction	ブロックのアドレスは動かない側です
 FSx-for-ONTAP-Adoption-Playbook	docs/ja/domains/block-storage/notes/nvme-tcp-is-thin-on-the-aws-side.md	retraction	データが TCP 4420、ディスカバリが TCP 8009

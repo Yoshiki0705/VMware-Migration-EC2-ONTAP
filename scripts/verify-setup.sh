@@ -48,7 +48,7 @@ fi
 # 4. Git user email
 echo "[4/8] Git Author Email"
 GIT_EMAIL=$(git config user.email 2>/dev/null || echo "")
-if echo "$GIT_EMAIL" | grep -qE '@(netapp\.com|gmail\.com)$'; then
+if grep -qE '@(netapp\.com|gmail\.com)$' <<<"$GIT_EMAIL"; then
   pass "user.email = $GIT_EMAIL"
 else
   fail "user.email ($GIT_EMAIL) does not match @netapp.com or @gmail.com — pre-commit will reject commits"
