@@ -22,11 +22,11 @@ fi
 
 # Allowed author domains. Matched on the domain rather than a full address so
 # that no personal address is published in this tracked file.
-ALLOWED_EMAIL_DOMAINS='netapp\.com|wisteria-field-japan\.com'
+ALLOWED_EMAIL_DOMAINS='netapp\.com|wisteria-field-japan\.com|users\.noreply\.github\.com'
 
 AUTHOR_EMAIL=$(git config user.email)
 if [[ ! "$AUTHOR_EMAIL" =~ @($ALLOWED_EMAIL_DOMAINS)$ ]]; then
-  echo "❌ ERROR: Author email domain must be one of: netapp.com, wisteria-field-japan.com"
+  echo "❌ ERROR: Author email domain must be one of: netapp.com, wisteria-field-japan.com, users.noreply.github.com"
   echo "   current: ${AUTHOR_EMAIL/@*/@…}"
   exit 1
 fi
