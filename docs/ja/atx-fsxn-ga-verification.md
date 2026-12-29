@@ -343,7 +343,7 @@ aws cloudtrail lookup-events --region us-east-1 \
 
 ### 5.6 SVM 数の上限とスループット容量の連動 [実測 + 文書 / 2026-09-04]
 
-専用 SVM を当初 6 SVM のファイルシステムに作ろうとして `ServiceLimitExceeded`（`STORAGE_VIRTUAL_MACHINES_PER_FILE_SYSTEM`）で失敗した。**SVM 数の上限はスループット容量に連動する**。
+専用 SVM を当初 6 SVM のファイルシステムに作ろうとして `ServiceLimitExceeded`（`STORAGE_VIRTUAL_MACHINES_PER_FILE_SYSTEM`）で失敗した。**SVM 数の上限はスループットキャパシティに連動する**。
 
 | スループット（1 HA ペア） | 最大 SVM 数（IPv4） |
 |---|---|
@@ -590,7 +590,7 @@ MAP 2.0 のタグは FSx for ONTAP **ファイルシステム**には付与さ�
 | 達成 IOPS の実測値 | [perf-matrix の結果](https://github.com/Yoshiki0705/S3-Burst-on-ONTAP-Files/blob/main/docs/ja/verification/perf-matrix-results.md) |
 | このプロジェクト側での位置づけ | [ブロックで移行するときに先に効く前提](ontap-capability-selection-factors.md#ブロックで移行するときに先に効く前提) |
 
-**値を引くときの前提**: 姉妹側の実測はいずれも 1 回の測定で、測定環境（世代・スループット容量・プロビジョンド IOPS・測定日）が併記されている。**本検証とは別のファイルシステム・別の目的の測定**なので、「移行先がこの値を出す」と読み替えない。環境が違えば上限そのものが変わる（9.3）。
+**値を引くときの前提**: 姉妹側の実測はいずれも 1 回の測定で、測定環境（世代・スループットキャパシティ・プロビジョンド IOPS・測定日）が併記されている。**本検証とは別のファイルシステム・別の目的の測定**なので、「移行先がこの値を出す」と読み替えない。環境が違えば上限そのものが変わる（9.3）。
 
 **達成 IOPS をサービスの上限と読み替えない。** 姉妹側の 4 KiB ランダム読みは、**同じプロビジョンド 200,000 IOPS のまま条件で大きく動いている**。iSCSI / NVMe/TCP を同条件で並べたデプロイで約 131,600 IOPS（66%）、ANA を有効にしたデプロイで 203,774 IOPS（102%）、別デプロイで 242,093 IOPS（121%）。**プロビジョンド値は上限ではなく基準で、キャッシュに載る読みでは超える。** AWS も[「SAN: FSx for ONTAP による 100 万 IOPs」](https://aws.amazon.com/jp/blogs/news/san-a-million-iops-in-aws-from-amazon-fsx-netapp-ontap/)で「実際に提供される IOPs は、キャッシュフレンドリーなワークロードの場合、プロビジョニングされた IOPs を大幅に上回ることがある」と明記している。達成値を決めているのは**ディスク読み取りの増幅率（＝キャッシュ温度）であって**、ストレージの天井ではない。
 
