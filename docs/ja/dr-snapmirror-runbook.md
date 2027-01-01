@@ -137,6 +137,8 @@ volume clone create -vserver <fsxn-svm> -flexclone <dst_vol>_drtest \
 volume clone ... / lun mapping delete ... / volume destroy <dst_vol>_drtest
 ```
 
+上の例は ONTAP CLI でクローンを作る形です。2026-11-23 以降は、Amazon FSx の API でも、`CreateVolume` の `OntapConfiguration` に `CloneConfiguration`（`ParentVolumeId` と、任意で `SnapshotId`）を指定してクローンを作れます。AWS のドキュメントは、親を同じファイルシステムの FlexVol か FlexGroup のボリュームと書いています。この手順の親は SnapMirror の宛先（`DP`）で、API で `DP` の宛先を親にクローンを作れるかは、確かめていません（確かめる条件: 宛先のボリュームを親にして `CreateVolume` を 1 回実行できること。技術的な難しさではなく、この文書の検証の範囲外としています）。LUN のマッピングとテスト用 EC2 への接続は、どちらの窓口でも ONTAP 側の操作です。窓口の違いは[窓口の比較](https://github.com/Yoshiki0705/FSx-for-ONTAP-Adoption-Playbook/blob/main/docs/ja/domains/data-protection/notes/flexclone-creation-routes-and-workloads.md)にあります。
+
 - 本番の SnapMirror を break せずに「起動できるか・データ整合性・RTO」を測定できる
 - DR テストは定期実施し、結果を `verification/evidence/` に記録
 
