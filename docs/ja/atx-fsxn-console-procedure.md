@@ -283,7 +283,7 @@ aws mgn describe-replication-configuration-templates --region <region> \
 - [AWS Transform Change log](https://docs.aws.amazon.com/transform/latest/userguide/change-log.html)
 - [ATX FSx for ONTAP GA 検証レポート（本リポジトリ）](./atx-fsxn-ga-verification.md)
 - [移行方式比較（本リポジトリ）](./migration-method-comparison.md)
-- [SVM 数の上限（スループット容量に連動）](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/managing-svms.html)
+- [SVM 数の上限（スループットキャパシティに連動）](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/managing-svms.html)
 - [自動バックアップはファイルシステム単位の設定](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/using-backups.html)
 - [ARP の有効化（ボリューム単位 / SVM 既定）](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/enable-ARP.html)
 

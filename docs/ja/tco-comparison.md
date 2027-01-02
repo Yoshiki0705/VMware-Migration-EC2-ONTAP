@@ -11,7 +11,7 @@
 ## 先に結論
 
 **容量が小さいと EBS が安く、大きいと FSx for ONTAP が安くなります。** 分かれ目は
-スループット容量でほぼ決まり、Multi-AZ（第一世代）・512 MB/s では**論理 14.0 TiB**、
+スループットキャパシティでほぼ決まり、Multi-AZ（第一世代）・512 MB/s では**論理 14.0 TiB**、
 Single-AZ（第一世代）・512 MB/s では**論理 6.5 TiB**でした。
 
 > **この逆転は階層化が効くこと（`auto` ポリシー）を前提にしています。**
@@ -31,7 +31,7 @@ Single-AZ（第一世代）・512 MB/s では**論理 6.5 TiB**でした。
 gp2 / io1 / io2 / st1 / sc1 を含む全タイプは[全ボリュームタイプとの横並び](#全ボリュームタイプとの横並び)にあります。
 耐久性を要件にする場合の比較対象は io2 で、[SLA と耐久性](#可用性の前提の不一致)を先に読んでください。
 
-**小さい構成で高いのは、最小 SSD 1,024 GiB とスループット容量が固定費として乗るためです。**
+**小さい構成で高いのは、最小 SSD 1,024 GiB とスループットキャパシティが固定費として乗るためです。**
 容量が増えると効率化と階層化で 1 論理 GB あたりの単価が下がり、どこかで逆転します。
 
 ## 全ボリュームタイプとの横並び
@@ -86,7 +86,7 @@ gp2 / io1 / io2 / st1 / sc1 を含む全タイプは[全ボリュームタイプ
 | プロビジョンド IOPS SSD io1 | **io2 と容量単価が同額で、耐久性は 2 桁低く、IOPS 単価は下がりません。** 価格面で新規に選ぶ理由が見つかりません |
 | スループット最適化 HDD st1 | **ブート不可。小さいランダム I/O に向かない。** ベースライン 40 MiB/s per TiB |
 | コールド HDD sc1 | **最安の GB 単価。ベースラインは 12 MiB/s per TiB。** ブート不可 |
-| FSx for ONTAP | **スループット容量はファイルシステム単位で 1 回買う。** 最小 SSD 1,024 GiB。SSD はサブミリ秒、容量プールは数十ミリ秒 |
+| FSx for ONTAP | **スループットキャパシティはファイルシステム単位で 1 回買う。** 最小 SSD 1,024 GiB。SSD はサブミリ秒、容量プールは数十ミリ秒 |
 
 出典: [汎用 SSD](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html)、
 [プロビジョンド IOPS SSD](https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html)、
@@ -118,7 +118,7 @@ gp2 / io1 / io2 / st1 / sc1 を含む全タイプは[全ボリュームタイプ
 
 ## 逆転する論理容量
 
-| スループット容量 | Multi-AZ（第一世代） | Single-AZ（第一世代） |
+| スループットキャパシティ | Multi-AZ（第一世代） | Single-AZ（第一世代） |
 |---|---|---|
 | 128 MB/s | 5.8 TiB | 2.9 TiB |
 | 256 MB/s | 7.9 TiB | 4.1 TiB |
@@ -130,23 +130,23 @@ gp2 / io1 / io2 / st1 / sc1 を含む全タイプは[全ボリュームタイプ
 hot 20%、効率化後 0.30、IOPS は 3 IOPS/GB の範囲内。
 
 **逆転点はスループット容量に比例します。** 固定費がそこに集中しているためで、
-**必要以上のスループット容量を確保すると、逆転する容量がそのぶん遠のきます。**
+**必要以上のスループットキャパシティを確保すると、逆転する容量がそのぶん遠のきます。**
 
 ### 世代で変わるのはスループット容量の単価のみ
 
-**世代を混ぜると、この表は読めません。** 単価が世代で分かれるのはスループット容量だけで、
+**世代を混ぜると、この表は読めません。** 単価が世代で分かれるのはスループットキャパシティだけで、
 他の次元は同額です（ap-northeast-1、effectiveDate 2026-07-01、2026-09-14 に Price List API
 で確認）。
 
 | 次元 | 第一世代 | 第二世代 |
 |---|---|---|
-| スループット容量（Multi-AZ） | **$1.511**（`APN1-ThroughputCapacity.MAZ`） | **$3.148**（`APN1-ThroughputCapacity.MAZ2`） |
-| スループット容量（Single-AZ） | **$0.906**（`APN1-ThroughputCapacity.SAZ_2N`） | **$2.013**（`APN1-ThroughputCapacity.SAZ_2N2`） |
+| スループットキャパシティ（Multi-AZ） | **$1.511**（`APN1-ThroughputCapacity.MAZ`） | **$3.148**（`APN1-ThroughputCapacity.MAZ2`） |
+| スループットキャパシティ（Single-AZ） | **$0.906**（`APN1-ThroughputCapacity.SAZ_2N`） | **$2.013**（`APN1-ThroughputCapacity.SAZ_2N2`） |
 | SSD ストレージ | $0.300 / $0.150 | **同額**（別 SKU、`.MAZ2:SSD` / `.SAZ_2N2:SSD`） |
 | 超過 SSD IOPS | $0.0408 / $0.0204 | **同額**（別 SKU） |
 | 容量プール・リクエスト | $0.0476 / $0.0238、$0.00037 / $0.0047 per 1,000 | **第二世代の usagetype が存在しません** |
 
-**固定費の大半がスループット容量なので、第二世代では逆転点が遠のきます。** 本書と
+**固定費の大半がスループットキャパシティなので、第二世代では逆転点が遠のきます。** 本書と
 `cost_comparison.py` は第一世代（`MULTI_AZ_1` / `SINGLE_AZ_1`）のみを計算しており、
 **第二世代の逆転点は算出していません。**
 
@@ -163,7 +163,7 @@ hot 20%、効率化後 0.30、IOPS は 3 IOPS/GB の範囲内。
 > 容量やスループットのために HA ペアを 7 組以上にすると、この移行先の前提である iSCSI を失います。**
 > 本プロジェクトの検証はいずれも 1 HA ペアなので、**この境界は未実測**です。
 
-> **必要なスループット容量を帯域の割り算では決められません。** 姉妹プロジェクトの実測では、
+> **必要なスループットキャパシティを帯域の割り算では決められません。** 姉妹プロジェクトの実測では、
 > 同じ手順・同じテンプレート・同じ交渉結果の 3 環境が 2.64 倍に散っています
 > （[実測](https://github.com/Yoshiki0705/S3-Burst-on-ONTAP-Files/blob/a97a4ec/docs/ja/verification/perf-matrix-results.md#f-3-と再現性の実測)）。
 > **本シリーズでの実測は未了です。**
@@ -217,7 +217,7 @@ AWS が公表しているワークロード別の削減率（圧縮 + 重複排�
 |---|---|---|
 | hot / cold の比率 | 1 論理 GB あたりの単価。100% と 20% で 2.6 倍動く | AWS はアクセスログと最終アクセス時刻の分析、アプリケーション所有者への確認、パイロット運用での観測を挙げている |
 | 効率化後に残る率 | 確保すべき SSD が直接変わる | 実データで測る。公表値は代表値 |
-| スループット容量 | 逆転点に比例。固定費の大半 | 実測。**割り算では決まらない** |
+| スループットキャパシティ | 逆転点に比例。固定費の大半 | 実測。**割り算では決まらない** |
 
 ## 制約と、費用に効く非対称
 
@@ -363,7 +363,7 @@ FSx for ONTAP の Multi-AZ は**ファイルシステム 1 つで 99.99%** で�
 |---|---|---|---|
 | EBS gp3 1 AZ | 99.9% | $1,996.66 | ボリューム 1 本 |
 | **EBS gp3 2 AZ** | **99.99%** | **$4,095.72** | ボリューム 2 本 $3,993.32 + AZ 間転送 $102.40 |
-| **FSx for ONTAP Multi-AZ** | **99.99%** | **$1,652.72** | **AZ 間の同期複製はスループット容量の料金に含まれ、転送料は $0** |
+| **FSx for ONTAP Multi-AZ** | **99.99%** | **$1,652.72** | **AZ 間の同期複製はスループットキャパシティの料金に含まれ、転送料は $0** |
 
 **Multi-AZ 側の 3 点は AWS の一次情報で確認できます**（2026-09-21 に該当ページを通読）。
 
@@ -371,7 +371,7 @@ FSx for ONTAP の Multi-AZ は**ファイルシステム 1 つで 99.99%** で�
 |---|---|
 | standby が active と別 AZ に置かれ、**書き込みが AZ 間で同期複製される** | [Availability, durability, and deployment options](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/high-availability-AZ.html): "Any changes written to your file system are synchronously replicated across Availability Zones to the standby" |
 | **AZ 障害が自動フェイルオーバーの発動条件**であり、フェイルオーバーは検知から 60 秒未満、フェイルバックも通常 60 秒未満 | 同ページの Failover process。"An Availability Zone outage occurs (Multi-AZ file systems only)" |
-| AZ 間複製の転送料が**スループット容量の価格に含まれる** | [FSx for ONTAP Pricing](https://aws.amazon.com/fsx/netapp-ontap/pricing/): "The cost to transfer data between Availability Zones (AZs) for replication of data is included in the throughput capacity price" |
+| AZ 間複製の転送料が**スループットキャパシティの価格に含まれる** | [FSx for ONTAP Pricing](https://aws.amazon.com/fsx/netapp-ontap/pricing/): "The cost to transfer data between Availability Zones (AZs) for replication of data is included in the throughput capacity price" |
 
 **この 3 点が、EBS 側で自前構築になる部分に対応します。** 同期複製と自動フェイルオーバーはサービスの性質で、
 構築も運用も利用者側に発生しません。**ただし本検証環境の FSx for ONTAP はいずれも Single-AZ なので、
@@ -384,16 +384,16 @@ FSx for ONTAP の Multi-AZ は**ファイルシステム 1 つで 99.99%** で�
 ### 可用性を揃えても容量で順位が反転すること
 
 **上の 20 TiB は 1 点です。容量を下げると 99.99% を揃えたままでも EBS 2 AZ が安くなります。**
-逆転点は必要スループット容量で動くので、**定数として引けません。**
+逆転点は必要スループットキャパシティで動くので、**定数として引けません。**
 
-| 必要スループット容量 / IOPS | 逆転点（論理） | 論理 100 GB での比較 |
+| 必要スループットキャパシティ / IOPS | 逆転点（論理） | 論理 100 GB での比較 |
 |---|---|---|
 | 512 MB/s / 5,000 | 8,523 GB（8.3 TiB） | EBS 2 AZ $80.86 対 FSx for ONTAP $1,159.49（**14.3 倍**） |
 | 256 MB/s / 3,000 | 4,545 GB（4.4 TiB） | $32.28 対 $694.02（21.5 倍） |
 | 128 MB/s / 3,000 | 2,556 GB（2.5 TiB） | $19.98 対 $500.61（25.1 倍） |
 
 **逆転点は 2.5〜8.3 TiB の範囲にあります。** 下回る側では、FSx for ONTAP の最小 SSD 1,024 GiB と
-スループット容量の床が支配します。
+スループットキャパシティの床が支配します。
 
 **下回る側で判断を決めているのは、ストレージの単価ではありません。** 上の EBS 2 AZ の額は
 ストレージだけで、[数えていない 4 項目](#ebs-2-az-構成で数えていない費用)は容量に比例しません。
@@ -455,7 +455,7 @@ io1 / io2 のみ、**ブートボリュームに使えず**、標準のファイ
   バックアップは既定で取られ、残ると課金が続きます**（[撤去手順](quickstart.md#スタック削除)）
 - **EBS Snapshot の保存料金**: S3 に保存され、容量に応じて課金されます
 - **データ転送**: AZ 間・リージョン間。Multi-AZ のノード間レプリケーションはスループット
-  容量の料金に含まれます
+  キャパシティの料金に含まれます
 - **移行ツール**: **AWS Transform の VMware 移行エージェントは無料**なので、除外している
   のは Shift Toolkit の費用（未確認）と、移行中に両側の容量を同時に持つ期間です。ATX が
   作らせたリソースの費用は別で、Finalize 後も残る NLB は未算出のままです
