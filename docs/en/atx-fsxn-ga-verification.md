@@ -55,9 +55,9 @@ The capability to use FSx for ONTAP as a VMware datastore lives in **Amazon EVS*
 | Path | Service | Role of FSx for ONTAP | How it is reached | Status |
 |---|---|---|---|---|
 | Rehost (to EC2) | AWS Transform for migrations (MGN) | Target storage for data volumes | iSCSI from the guest OS | **GA** (2026-08-30) |
-| Keep running VMware | Amazon EVS | External datastore (NFS v3 / v4.1 / NVMe / iSCSI VMFS) | Mounted by ESXi | Public Preview |
+| Keep running VMware | Amazon EVS | External datastore (NFS v3 / v4.1 / NVMe / iSCSI VMFS) | Mounted by ESXi | Described in the User Guide. No GA announcement found (2027-01-02) |
 
-The capabilities validated on the EVS side are listed in the [EVS User Guide](https://docs.aws.amazon.com/evs/latest/userguide/fsx-ontap.html). No GA announcement was found as of 2026-09-04, and the most recent What's New located ([2025-06](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-elastic-vmware-service-fsx-netapp-ontap/)) states public preview. **The EVS-side status is treated as [Unverified]**.
+The capabilities validated on the EVS side are listed in the [EVS User Guide](https://docs.aws.amazon.com/evs/latest/userguide/fsx-ontap.html). The What's New of 2025-06 ([2025-06](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-elastic-vmware-service-fsx-netapp-ontap/)) stated public preview. The EVS User Guide, read on 2027-01-02, describes NFS, iSCSI and NVMe/TCP datastores and guest-connected iSCSI without a preview notice, and its document history (2026-11-16) says the EVS Deployment Orchestrator uses FSx for ONTAP as the principal storage. No GA announcement for the FSx for ONTAP integration was found. **Whether it is GA is treated as [Unverified]**.
 
 ### 3.3 Regional availability
 
@@ -611,7 +611,7 @@ The section "AWS Transform が FSx for ONTAP をサポート（Public Preview, 2
 | Scope clarification | Separate "storage target" from "VMware datastore". The latter is on the EVS side and has a different status |
 | Sources | Add What's New 2026-09 and ATX Change log 2026-08-30 |
 
-The summary line in the same document, "VMware 移行パスの追加 — AWS Transform と Amazon EVS が FSx for ONTAP をストレージターゲットとしてサポート", also collapses the two paths into one phrasing. ATX provides a storage target and EVS provides a datastore, and their statuses differ (GA versus Public Preview). They need to be written separately.
+The summary line in the same document, "VMware 移行パスの追加 — AWS Transform と Amazon EVS が FSx for ONTAP をストレージターゲットとしてサポート", also collapses the two paths into one phrasing. ATX provides a storage target and EVS provides a datastore, and as of 2026-09-04 their statuses differed (GA versus Public Preview). They need to be written separately.
 
 ### 10.2 Existing notes to cross-reference
 
@@ -640,7 +640,7 @@ The mapping between the Playbook evidence tiers and this report's tags is given 
 | U4 | Real behaviour of LUN / volume conversion | **Resolved** (12.3, 12.4, 12.9) | One parent volume plus a LUN per disk, the FlexClone, two igroups, and two multipath devices all measured. Timestamps map the SNAPSHOT phase to a volume Snapshot and the LAUNCH phase to FlexClone creation |
 | U5 | Real behaviour of post-migration optimization via `lun move start` | Unverified | U2 is resolved, but `lun move` after migration was not run here. Straight after migration every LUN of one server sits in a single volume (12.3), so this is needed when recovery granularity has to be separated |
 | U6 | Minimum ONTAP version requirement | Unverified | No statement found in public documentation (searched 2026-09-04, re-read in full 2026-09-11) |
-| U7 | GA status of EVS + FSx for ONTAP | Unverified | No GA announcement found (searched 2026-09-04) |
+| U7 | GA status of EVS + FSx for ONTAP | Unverified | The User Guide carries no preview notice, but no GA announcement was found (searched 2026-09-04 and 2027-01-02) |
 | U8 | Correspondence between `SETUP_FSX_PROXY` and automatic PrivateLink establishment | **Resolved** (12.2) | Creation of an NLB and a VPC endpoint service measured, with `mgn.amazonaws.com` as the allowed principal |
 | U9 | Root cause of the `initialize-service` (CLI) failure | **Resolved** | Not a defect. The API path expects 8 IAM roles to be created first and they were not. CloudTrail in us-east-1 records the `AddRoleToInstanceProfile` `NoSuchEntityException` (5.4) |
 | U10 | Whether MGN initialization succeeds from the console | **Resolved** (5.4) | Succeeded. 9 roles created, including the 2 FSx-specific ones |

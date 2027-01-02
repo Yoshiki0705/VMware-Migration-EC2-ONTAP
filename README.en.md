@@ -62,15 +62,15 @@ Path B ─ AWS Transform: Discovery → Wave Plan → MGN replication → Cutove
 | No ONTAP / EBS-only sufficient | AWS MGN |
 | ONTAP in use + small/mid-scale | Shift Toolkit (Early Preview) |
 | ONTAP in use + 100+ VMs + near-zero downtime | Cirrus Migrate Cloud |
-| AWS-native end-to-end / mixed sources | AWS Transform (Public Preview) |
+| AWS-native end-to-end / mixed sources | AWS Transform (FSx for ONTAP target is GA) |
 
 <details><summary>⚠️ Constraints & Caveats</summary>
 
 | Item | Detail |
 |:-----|:-------|
 | Shift Toolkit | Early Preview — requires enablement by NetApp |
-| AWS Transform | FSx for ONTAP destination is Public Preview — region/UI may change |
-| Specifications | Do not treat either tool as GA |
+| AWS Transform | FSx for ONTAP destination became GA on 2026-08-30. It covers data volumes only; the boot volume always stays on EBS ([verification report](docs/en/atx-fsxn-ga-verification.md)) |
+| Specifications | Do not treat Shift Toolkit as GA |
 | Region | Verified in Tokyo (ap-northeast-1) |
 | Connectivity | VPN or Direct Connect required (on-prem ↔ AWS) |
 

@@ -226,7 +226,7 @@ Linked with `netapp-questions.md`. In particular:
 
 ## 6. Comparison and Selection Guidance: AWS Transform vs Shift Toolkit
 
-> For details, see [`research.md` Section 3.2.3](./research.md). Below is a summary based on the latest information.
+> For details, see [the research summary](./research-summary.md). Below is a summary based on the latest information.
 
 ### Quick Decision Flow (Decide in 1 Minute)
 
