@@ -55,9 +55,9 @@ Change log では EBS と並ぶ "generally available block storage target" と�
 | 経路 | サービス | FSx for ONTAP の役割 | 到達形態 | 状態 |
 |---|---|---|---|---|
 | リホスト（EC2 化） | AWS Transform for migrations（MGN） | データボリュームのターゲットストレージ | ゲスト OS から iSCSI | **GA**（2026-08-30） |
-| VMware 継続利用 | Amazon EVS | 外部データストア（NFS v3 / v4.1 / NVMe / iSCSI VMFS） | ESXi がマウント | Public Preview |
+| VMware 継続利用 | Amazon EVS | 外部データストア（NFS v3 / v4.1 / NVMe / iSCSI VMFS） | ESXi がマウント | ユーザーガイドに記載。GA の告知は見つからない（2027-01-02） |
 
-EVS 側で検証済みとされる機能は [EVS ユーザーガイド](https://docs.aws.amazon.com/evs/latest/userguide/fsx-ontap.html) に一覧がある。GA 告知は 2026-09-04 時点で見つからず、確認できた最新の What's New（[2025-06](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-elastic-vmware-service-fsx-netapp-ontap/)）は public preview と記載している。**EVS 側の状態は [未確認]** として扱う。
+EVS 側で検証済みとされる機能は [EVS ユーザーガイド](https://docs.aws.amazon.com/evs/latest/userguide/fsx-ontap.html) に一覧がある。2025-06 の What's New（[2025-06](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-elastic-vmware-service-fsx-netapp-ontap/)）は public preview と記載していた。2027-01-02 に読んだ EVS ユーザーガイドは、NFS、iSCSI、NVMe/TCP のデータストアとゲスト接続の iSCSI を、Preview の記載なしで説明している。同じガイドのドキュメント履歴（2026-11-16）は、EVS Deployment Orchestrator が FSx for ONTAP を主ストレージとして使うと書く。ただし、FSx for ONTAP 連携の GA の告知は見つからない。**GA かどうかは [未確認]** として扱う。
 
 ### 3.3 リージョン提供状況
 
@@ -611,7 +611,7 @@ MAP 2.0 のタグは FSx for ONTAP **ファイルシステム**には付与さ�
 | スコープの明確化 | 「ストレージターゲット」と「VMware データストア」を分離。後者は EVS 側であり状態が異なる |
 | 出典 | What's New 2026-09 と ATX Change log 2026-08-30 を追加 |
 
-同節の冒頭サマリー「VMware 移行パスの追加 — AWS Transform と Amazon EVS が FSx for ONTAP をストレージターゲットとしてサポート」も、2 つの経路を同一の表現でまとめている。ATX 側はストレージターゲット、EVS 側はデータストアであり、状態も GA と Public Preview で異なる。分けて書く必要がある。
+同節の冒頭サマリー「VMware 移行パスの追加 — AWS Transform と Amazon EVS が FSx for ONTAP をストレージターゲットとしてサポート」も、2 つの経路を同一の表現でまとめている。ATX 側はストレージターゲット、EVS 側はデータストアであり、2026-09-04 時点の状態も GA と Public Preview で異なっていた。分けて書く必要がある。
 
 ### 10.2 参照すべき既存ノート
 
@@ -640,7 +640,7 @@ Playbook の evidence tier と本レポートのタグの対応は 2 章に記�
 | U4 | LUN / ボリューム変換の実挙動 | **解消**（12.3、12.4、12.9） | 親 1 ボリューム + ディスクごとに LUN、FlexClone、igroup 2 つ、マルチパス 2 デバイスを実測。SNAPSHOT フェーズ = ボリューム Snapshot、LAUNCH フェーズ = FlexClone 作成であることを時刻で対応づけた |
 | U5 | `lun move start` による移行後最適化の実挙動 | 未検証 | U2 は解消したが、移行後の `lun move` は本検証では未実行。移行直後は 1 サーバーの全 LUN が 1 ボリュームに載る（12.3）ため、復旧の粒度を分けたい場合に必要になる |
 | U6 | 最小 ONTAP バージョン要件 | 未確認 | 公開ドキュメントに記載が見つからない（2026-09-04 調査、2026-09-11 に本文を通読して再確認） |
-| U7 | EVS + FSx for ONTAP の GA 状態 | 未確認 | GA 告知が見つからない（2026-09-04 調査） |
+| U7 | EVS + FSx for ONTAP の GA 状態 | 未確認 | ユーザーガイドに Preview の記載はないが、GA 告知が見つからない（2026-09-04 と 2027-01-02 に調査） |
 | U8 | `SETUP_FSX_PROXY` と PrivateLink 自動確立の対応関係 | **解消**（12.2） | NLB + VPC エンドポイントサービスの作成を実測。許可プリンシパルは `mgn.amazonaws.com` |
 | U9 | `initialize-service`（CLI）失敗の根本原因 | **解決** | 不具合ではない。API 経路は 8 件の IAM ロールを先に作る手順であり、それを踏んでいなかった。CloudTrail（us-east-1）に `AddRoleToInstanceProfile` の `NoSuchEntityException` が記録されている（5.4） |
 | U10 | コンソールからの MGN 初期化の成否 | **解消**（5.4） | 成功。FSx 専用ロール 2 件を含む 9 ロールが作成された |

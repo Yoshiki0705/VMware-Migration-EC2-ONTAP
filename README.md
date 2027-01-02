@@ -62,15 +62,15 @@ Path B ─ AWS Transform: Discovery → Wave Plan → MGN レプリケーショ�
 | ONTAP 未使用 / EBS のみで十分 | AWS MGN |
 | ONTAP 使用中 + 中小規模 | Shift Toolkit (Early Preview) |
 | ONTAP 使用中 + 100+ VM + ゼロダウンタイム | Cirrus Migrate Cloud |
-| AWS ネイティブで一気通貫 / ソース混在 | AWS Transform (Public Preview) |
+| AWS ネイティブで一気通貫 / ソース混在 | AWS Transform（FSx for ONTAP 宛先は GA） |
 
 <details><summary>⚠️ 制約・注意事項</summary>
 
 | 項目 | 内容 |
 |:-----|:-----|
 | Shift Toolkit | Early Preview — NetApp 側での有効化が必要 |
-| AWS Transform | FSx for ONTAP 宛先は Public Preview — リージョン/UI 変更あり |
-| 仕様変更 | いずれも GA 仕様として扱わないこと |
+| AWS Transform | FSx for ONTAP 宛先は 2026-08-30 に GA。対象はデータボリュームだけで、ブートは常に EBS（[検証レポート](docs/ja/atx-fsxn-ga-verification.md)） |
+| 仕様変更 | Shift Toolkit は GA 仕様として扱わないこと |
 | リージョン | 東京 (ap-northeast-1) で検証 |
 | 接続 | VPN or Direct Connect が必要（オンプレ ↔ AWS） |
 
